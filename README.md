@@ -1,4 +1,4 @@
-# ⚛️ QuantumVision ComfyStudio
+# ⚛️ QuantumVision Studio
 
 **Hybrid Quantum-Classical Image Segmentation & Object Detection** with a **ComfyUI-style visual node workflow interface** — enabling no-code **training**, **fine-tuning**, and **inference** on local machines, dedicated GPU servers, or Google Colab Cloud GPUs.
 
