@@ -1,0 +1,25 @@
+# Python cache & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Model checkpoints & runtime uploads (heavy binary files)
+checkpoints/*.pt
+checkpoints/*.pth
+uploads/*
+!checkpoints/.gitkeep
+!uploads/.gitkeep
+
+# Datasets & logs
+custom_data/
+data/
+*.log
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

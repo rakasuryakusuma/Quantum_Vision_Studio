@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantumVision ComfyStudio — Quantum Segmentation & Detection</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Top ComfyUI-style Toolbar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">⚛</span>
+      <span class="brand-name">QuantumVision Studio</span>
+      <span id="backend-badge" class="badge">Connecting...</span>
+      <span id="device-badge" class="badge badge-device">Detecting...</span>
+    </div>
+
+    <div class="toolbar-controls">
+      <label class="toolbar-label" for="compute-mode">Compute:</label>
+      <select id="compute-mode" class="select-input">
+        <option value="local">Local</option>
+        <option value="colab">Remote GPU (PC / Colab)</option>
+      </select>
+      <div id="colab-url-wrap" class="colab-url-wrap" style="display: none;">
+        <input id="colab-url-input" class="url-input" type="text" placeholder="http://192.168.x.x:8000 or https://..." />
+        <button id="btn-connect-colab" class="btn btn-secondary">Connect</button>
+      </div>
+      <div class="divider"></div>
+      <label class="toolbar-label" for="template-select">Workflow:</label>
+      <select id="template-select" class="select-input"></select>
+      <button id="btn-save-json" class="btn btn-secondary" title="Export workflow JSON">Save JSON</button>
+      <button id="btn-load-json" class="btn btn-secondary" title="Import workflow JSON">Load JSON</button>
+      <input id="file-load-json" type="file" accept=".json" hidden />
+      <div class="divider"></div>
+      <button id="btn-queue" class="btn btn-primary">▶ Queue Prompt</button>
+      <button id="btn-stop" class="btn btn-danger" disabled>■ Stop</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Left Node Palette -->
+    <aside class="sidebar-left">
+      <div class="sidebar-header">Nodes</div>
+      <div id="node-palette" class="node-palette"></div>
+      <div class="palette-hint">
+        Click a node to add it.<br />
+        Drag sockets to connect.<br />
+        Click a wire to delete it.<br />
+        Drag background to pan.
+      </div>
+    </aside>
+
+    <!-- Center Interactive Node Graph Canvas -->
+    <main id="canvas-container" class="canvas-container">
+      <div id="canvas-world" class="canvas-world">
+        <svg id="edges-svg" class="edges-svg"></svg>
+        <div id="nodes-layer" class="nodes-layer"></div>
+      </div>
+      <div id="status-toast" class="status-toast">Ready</div>
+      <div class="zoom-controls">
+        <button id="btn-zoom-in" class="btn-icon">+</button>
+        <button id="btn-zoom-reset" class="btn-icon">100%</button>
+        <button id="btn-zoom-out" class="btn-icon">−</button>
+      </div>
+    </main>
+
+    <!-- Right Live Training & Output Monitor -->
+    <aside class="sidebar-right">
+      <div class="sidebar-header">Live Monitor & Output</div>
+
+      <div class="monitor-section">
+        <div class="section-title">Execution Status</div>
+        <div id="exec-status" class="exec-status">Idle — Click "Queue Prompt" to run</div>
+        <div class="progress-bar-wrap">
+          <div id="exec-progress" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="monitor-section">
+        <div class="section-title">Training Loss & Accuracy</div>
+        <canvas id="metrics-chart" width="290" height="160"></canvas>
+        <div id="metrics-readout" class="metrics-readout">No training metrics yet.</div>
+      </div>
+
+      <div class="monitor-section">
+        <div class="section-title">Output Preview</div>
+        <div id="output-preview-box" class="output-preview-box">
+          <span class="placeholder-text">Run a workflow to see segmentation masks or bounding boxes</span>
+        </div>
+        <pre id="output-json" class="output-json"></pre>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
